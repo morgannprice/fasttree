@@ -1833,7 +1833,7 @@ int main(int argc, char **argv) {
     } else if (strcmp(argv[iArg],"-constraintWeight") == 0 && iArg < argc-1) {
       iArg++;
       constraintWeight = atof(argv[iArg]);
-      if (constraintWeight <= 0.0) {
+      if (constraintWeight <= 0.0 || isinf(constraintWeight)) {
 	fprintf(stderr, "Illegal argument to -constraintWeight (must be greater than zero): %s\n", argv[iArg]);
 	exit(1);
       }
