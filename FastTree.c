@@ -3828,7 +3828,7 @@ alignment_t *ReadAlignment(/*IN*/FILE *fp, bool bQuote) {
 	for (; buf[j] != '\n' && buf[j] != '\0'; j++) {
 	  if (buf[j] != ' ') {
 	    if (seqlen >= nPos) {
-              seqs[iSeq][seqlen] = '\0'; /* terminate before printing */
+              seqs[iSeq][nPos] = '\0'; /* terminate before printing */
 	      fprintf(stderr, "Too many characters (expected %d) for sequence named %s\nSo far have:\n%s\n",
 		      nPos, names[iSeq], seqs[iSeq]);
 	      exit(1);
@@ -3973,7 +3973,7 @@ profile_t *SeqToProfile(/*IN/OUT*/NJ_t *NJ,
   profile_t *profile = NewProfile(nPos,nConstraints);
 
   for (i = 0; i < nPos; i++) {
-    unsigned int character = (unsigned int) seq[i];
+    unsigned int character = (unsigned char) seq[i];
     counts[character]++;
     c = charToCode[character];
     if(verbose>10 && i < 2) fprintf(stderr,"pos %d char %c code %d\n", i, seq[i], c);
