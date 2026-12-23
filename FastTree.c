@@ -347,7 +347,7 @@ typedef float numeric_t;
 
 #endif /* USE_SSE3 */
 
-#define FT_VERSION "2.2.0"
+#define FT_VERSION "2.2.1"
 
 char *usage =
   "  FastTree protein_alignment > tree\n"
@@ -3784,6 +3784,11 @@ alignment_t *ReadAlignment(/*IN*/FILE *fp, bool bQuote) {
       if ((buf[0] == '\n' || buf[0] == '\r') && (iSeq == nSeq || iSeq == 0)) {
 	iSeq = 0;
       } else {
+        /* Do this test before reading names[iSeq] to avoid past-end-of-array error */
+        if (iSeq >= nSeq) {
+          fprintf(stderr, "No empty line between sequence blocks (is the sequence count wrong?)\n");
+          exit(1);
+        }
 	int j = 0; /* character just past end of name */
 	if (buf[0] == ' ') {
 	  if (names[iSeq] == NULL) {
@@ -3795,10 +3800,6 @@ alignment_t *ReadAlignment(/*IN*/FILE *fp, bool bQuote) {
 	    j++;
 	  if (buf[j] != ' ' || j == 0) {
 	    fprintf(stderr, "No sequence in phylip line %s", buf);
-	    exit(1);
-	  }
-	  if (iSeq >= nSeq) {
-	    fprintf(stderr, "No empty line between sequence blocks (is the sequence count wrong?)\n");
 	    exit(1);
 	  }
 	  if (names[iSeq] == NULL) {
