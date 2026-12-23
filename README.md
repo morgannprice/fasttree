@@ -4,6 +4,6 @@ See [documentation](https://morgannprice.github.io/fasttree/)
 and
 [compilation instructions](https://morgannprice.github.io/fasttree#install),
 or download executables for
-Linux ([single-threaded](https://morgannprice.github.io/fasttree/FastTree))
+Linux ([single-threaded](https://morgannprice.github.io/fasttree/FastTree)
        or [multi-threaded](https://morgannprice.github.io/fasttree/FastTreeMP))
 or [Windows](https://morgannprice.github.io/fasttree/FastTree.exe)
