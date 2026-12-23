@@ -1,4 +1,8 @@
-Version 2.2.0: May 40, 2025
+Version 2.2.1: December 23, 2026
+
+        Minor fixes to avoid crashes or potential memory bugs on wierd inputs.
+
+Version 2.2.0: May, 2025
 
 	Changed the standard compilation options to take advantage of
 	auto-vectorization (i.e., AVX2 instructions for x86 machines). The relevant flags are
