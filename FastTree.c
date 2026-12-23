@@ -3851,6 +3851,10 @@ alignment_t *ReadAlignment(/*IN*/FILE *fp, bool bQuote) {
   /* Check lengths of sequences */
   int i;
   for (i = 0; i < nSeq; i++) {
+    if (seqs[i] == NULL) {
+      fprintf(stderr, "No sequence for %s\n", names[i]);
+      exit(1);
+    }
     int seqlen = strlen(seqs[i]);
     if (seqlen != nPos) {
       fprintf(stderr, "Wrong number of characters for %s: expected %d but have %d instead.\n"
